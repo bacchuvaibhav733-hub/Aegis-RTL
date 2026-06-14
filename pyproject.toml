@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 127
+
+[tool.ruff.lint]
+# Enable Pyflakes (F), isort (I), and others.
+select = ["F", "E", "W", "I", "C4", "UP"]
+isort = { combine-as-imports = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

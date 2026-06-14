@@ -1,8 +1,10 @@
 import argparse
-import sys
-import os
 import json
+import os
+import sys
+
 from src.inference import TrojanDetector
+
 
 def main():
     parser = argparse.ArgumentParser(description="Aegis-RTL: AI-Assisted Hardware Trojan Detection")
@@ -19,25 +21,25 @@ def main():
     try:
         detector = TrojanDetector(args.model)
         is_trojan, probability, features = detector.analyze_file(args.target)
-        
+
         if args.json:
             result = {
                 "file": args.target,
                 "is_trojan": is_trojan,
                 "threat_score": round(probability * 100, 2),
-                "features": features
+                "features": features,
             }
             print(json.dumps(result, indent=4))
         else:
-            print(f"--- Aegis-RTL Analysis Report ---")
+            print("--- Aegis-RTL Analysis Report ---")
             print(f"Target File : {args.target}")
             print(f"Threat Score: {probability * 100:.2f}%")
-            
+
             if is_trojan:
-                print(f"Verdict     : [!] WARNING: Hardware Trojan Detected")
+                print("Verdict     : [!] WARNING: Hardware Trojan Detected")
             else:
-                print(f"Verdict     : [✓] CLEAN: No suspicious patterns found")
-                
+                print("Verdict     : [✓] CLEAN: No suspicious patterns found")
+
             print("\nExtracted Features:")
             for k, v in features.items():
                 print(f"  - {k}: {v:.2f}" if isinstance(v, float) else f"  - {k}: {v}")
@@ -45,6 +47,7 @@ def main():
     except Exception as e:
         print(f"Error during analysis: {e}", file=sys.stderr)
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

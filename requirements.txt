@@ -12,6 +12,7 @@ matplotlib==3.8.2      # ROC curves and feature importance plots
 seaborn==0.13.0        # Statistical data visualization (confusion matrix)
 
 # Development & Testing
+ruff==0.1.6            # Fast Python linter and formatter
 pytest==7.4.3          # Unit testing framework
 black==23.11.0         # Code formatting for maintainability
 flake8==6.1.0          # Linting to ensure code quality standards
